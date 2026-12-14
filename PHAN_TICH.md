@@ -73,16 +73,15 @@ Xem E:       [E, D, C]
 
 ## 5. Bộ dữ liệu thử
 
-| Dữ liệu | Kết quả mong đợi | Kết quả chạy thật |
-|---|---|---|
-| Giới hạn 3, xem A, B, C, D | [D, C, B] | Điền sau khi chạy |
-| Giới hạn 3, xem A, B, C, A | [A, C, B] | Điền sau khi chạy |
-| Xem `sp01`, ` SP01 `, `   `, `""` | [SP01] | Điền sau khi chạy |
-| Giới hạn 1, xem A rồi B | [B] | Điền sau khi chạy |
-| Giới hạn 4, xem A, B, C, D rồi giảm còn 2 | [D, C] | Điền sau khi chạy |
-| Tăng giới hạn lên 3 rồi xem E, F | [F, E, D] | Điền sau khi chạy |
-| Tạo hoặc đổi giới hạn bằng 0, -1, 2.5, "3" | Báo `Giới hạn phải là số nguyên dương`; dữ liệu cũ không đổi | Điền sau khi chạy |
-| Xóa lịch sử rồi xem B | [B] | Điền sau khi chạy |
+Dữ liệu	Kết quả mong đợi	Kết quả chạy thật
+Giới hạn 3, xem A, B, C, D	['D', 'C', 'B']	Đạt
+Giới hạn 3, xem A, B, C, A	['A', 'C', 'B']	Đạt
+"Xem sp01, SP01,    , """""	['SP01']	Đạt
+Giới hạn 1, xem A rồi B	['B']	Đạt
+Giới hạn 4, xem A, B, C, D rồi giảm còn 2	['D', 'C']	Đạt
+Tăng lên 3, xem E rồi F	['F', 'E', 'D']	Đạt
+"Giới hạn sai: 0, -1, 2.5, ""3"""	Báo Giới hạn phải là số nguyên dương, dữ liệu cũ không đổi	Đạt
+Xóa lịch sử rồi xem B	['B']	Đạt
 
 ## 6. Độ phức tạp
 

@@ -32,22 +32,28 @@ class RecentlyViewed:
         # Nếu đầy, deque tự loại sản phẩm cũ nhất ở bên phải.
         self._items.appendleft(code)
 
-    def items(self):
-        """Trả về list mã sản phẩm, mới nhất trước."""
-        return list(self._items)
 
     def set_limit(self, limit):
         """Đổi giới hạn và giữ lại các sản phẩm mới nhất."""
         if type(limit) is not int or limit < 1:
             raise ValueError("Giới hạn phải là số nguyên dương")
 
-        # maxlen không thể thay đổi trực tiếp.
-        # Tạo deque mới; nếu giảm giới hạn, phần tử cũ nhất tự bị loại.
-        self._items = deque(self._items, maxlen=limit)
+        # Lấy tối đa limit phần tử từ bên trái (mới nhất).
+        # islice tránh phải chuyển toàn bộ deque thành list.
+        from itertools import islice
+
+        self._items = deque(
+            islice(self._items, limit),
+            maxlen=limit
+        )
+
 
     def clear(self):
         """Xóa toàn bộ lịch sử xem."""
         self._items.clear()
+
+    def items(self):
+        return list(self._items)
 
 
 if __name__ == "__main__":
